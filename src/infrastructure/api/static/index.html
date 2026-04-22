@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Commerce Chat AI</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient--one"></div>
+    <div class="ambient ambient--two"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <span class="brand-block__eyebrow">Smart retail experience</span>
+          <a href="/" class="brand-block__title">E-Commerce Chat AI</a>
+        </div>
+
+        <nav class="topnav" aria-label="Principal">
+          <button class="topnav__link is-active" data-view-target="home-view">
+            Inicio
+          </button>
+          <button class="topnav__link" data-view-target="catalog-view">
+            Catalogo
+          </button>
+          <button class="topnav__link" data-view-target="product-view">
+            Producto
+          </button>
+          <button class="topnav__link" data-view-target="assistant-view">
+            Asistente IA
+          </button>
+        </nav>
+
+        <div class="topbar__meta">
+          <div class="meta-pill">
+            <span>API</span>
+            <strong id="health-badge">Comprobando...</strong>
+          </div>
+          <div class="meta-pill meta-pill--accent">
+            <span>Sesion</span>
+            <strong id="session-short-badge">...</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section id="home-view" class="view is-active">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="eyebrow">Descubrimiento guiado</p>
+              <h1>Tu tienda de zapatos con catalogo visual y recomendaciones con memoria.</h1>
+              <p class="hero__text">
+                Navega el inventario como en un e-commerce moderno, revisa la ficha
+                de cada producto y conversa con un asistente que entiende lo que ya
+                preguntaste para recomendarte mejor.
+              </p>
+
+              <div class="hero__actions">
+                <button class="button button--primary" data-view-target="catalog-view">
+                  Explorar catalogo
+                </button>
+                <button class="button button--ghost" data-view-target="assistant-view">
+                  Probar asistente
+                </button>
+              </div>
+
+              <div class="hero__stats">
+                <article class="stat-card">
+                  <span class="stat-card__label">Productos cargados</span>
+                  <strong id="product-count">0</strong>
+                </article>
+                <article class="stat-card">
+                  <span class="stat-card__label">Estado del sistema</span>
+                  <strong id="home-health-badge">Comprobando...</strong>
+                </article>
+                <article class="stat-card">
+                  <span class="stat-card__label">Sesion activa</span>
+                  <strong id="session-badge">...</strong>
+                </article>
+              </div>
+            </div>
+
+            <aside class="hero__showcase">
+              <div class="showcase-card">
+                <p class="eyebrow">Vista premium</p>
+                <h2>Compra en tres pasos</h2>
+                <ol class="journey-list">
+                  <li>Descubre modelos filtrando por marca, categoria o busqueda libre.</li>
+                  <li>Abre una ficha elegante con precio, talla, color y disponibilidad.</li>
+                  <li>Pide a la IA una recomendacion contextual segun tu necesidad.</li>
+                </ol>
+                <div class="showcase-callout">
+                  <span>Producto destacado</span>
+                  <strong id="featured-product-name">Aun no has seleccionado uno</strong>
+                  <p id="featured-product-copy">
+                    Elige un modelo desde el catalogo para destacarlo aqui.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="dashboard-card dashboard-card--editorial">
+              <p class="eyebrow">Curaduria</p>
+              <h3>Catalogo ordenado por decisiones reales de compra</h3>
+              <p>
+                Filtra por marca, categoria, ID o texto libre para encontrar rapido
+                el par que encaja contigo.
+              </p>
+              <button class="button button--secondary" data-view-target="catalog-view">
+                Ver inventario
+              </button>
+            </article>
+
+            <article class="dashboard-card dashboard-card--assistant">
+              <p class="eyebrow">Contexto</p>
+              <h3>La IA recuerda lo ultimo que hablaste</h3>
+              <p>
+                Ideal para conversaciones del tipo: "busco running", luego "talla
+                42", luego "algo mas economico".
+              </p>
+              <button class="button button--ghost" data-view-target="assistant-view">
+                Abrir chat
+              </button>
+            </article>
+
+            <article class="dashboard-card dashboard-card--summary">
+              <p class="eyebrow">Resumen</p>
+              <h3>Panel operativo</h3>
+              <dl class="mini-metrics">
+                <div>
+                  <dt>API</dt>
+                  <dd id="summary-health-badge">Comprobando...</dd>
+                </div>
+                <div>
+                  <dt>Productos</dt>
+                  <dd id="home-product-count">0</dd>
+                </div>
+                <div>
+                  <dt>Sesion</dt>
+                  <dd id="home-session-badge">...</dd>
+                </div>
+              </dl>
+            </article>
+          </section>
+
+          <section class="highlights-grid">
+            <article class="highlight-panel">
+              <p class="eyebrow">Modo catalogo</p>
+              <h3>Visualiza el inventario como una coleccion</h3>
+              <p>
+                Las tarjetas muestran categoria, stock, precio y resumen del modelo
+                para que la exploracion sea rapida.
+              </p>
+            </article>
+            <article class="highlight-panel">
+              <p class="eyebrow">Modo producto</p>
+              <h3>Ficha detallada mas clara</h3>
+              <p>
+                Cada producto tiene su espacio propio con un layout pensado para
+                revisar atributos clave antes de decidir.
+              </p>
+            </article>
+            <article class="highlight-panel">
+              <p class="eyebrow">Modo asesor</p>
+              <h3>Asistente conectado al inventario</h3>
+              <p>
+                Tus preguntas pasan por el historial reciente y la lista de productos
+                disponibles antes de generar respuesta.
+              </p>
+            </article>
+          </section>
+        </section>
+
+        <section id="catalog-view" class="view">
+          <section class="section-shell">
+            <header class="section-header">
+              <div>
+                <p class="eyebrow">Vista de catalogo</p>
+                <h2>Explora el inventario disponible</h2>
+                <p class="section-copy">
+                  Usa filtros combinados para encontrar modelos por marca, categoria,
+                  identificador o texto relacionado con el nombre, color o descripcion.
+                </p>
+              </div>
+              <div class="section-header__actions">
+                <button id="reset-filters" class="button button--ghost">
+                  Limpiar filtros
+                </button>
+                <button id="reload-products" class="button button--secondary">
+                  Recargar
+                </button>
+              </div>
+            </header>
+
+            <section class="filters-panel">
+              <label class="field">
+                <span>Marca</span>
+                <select id="brand-filter">
+                  <option value="">Todas</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Categoria</span>
+                <select id="category-filter">
+                  <option value="">Todas</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Buscar por texto</span>
+                <input
+                  id="search-filter"
+                  type="text"
+                  placeholder="Nike, negro, running, amortiguacion..."
+                />
+              </label>
+
+              <label class="field">
+                <span>Buscar por ID</span>
+                <div class="inline-field">
+                  <input id="product-id-input" type="number" min="1" placeholder="Ej. 1" />
+                  <button id="find-product" class="button button--primary">Buscar</button>
+                </div>
+              </label>
+            </section>
+
+            <section class="catalog-layout">
+              <div class="catalog-main">
+                <div class="catalog-toolbar">
+                  <div class="catalog-toolbar__summary">
+                    <span>Resultados visibles</span>
+                    <strong id="results-count">0 productos</strong>
+                  </div>
+                  <div class="quick-chips">
+                    <button class="chip-button" data-quick-category="Running">Running</button>
+                    <button class="chip-button" data-quick-category="Casual">Casual</button>
+                    <button class="chip-button" data-quick-category="Formal">Formal</button>
+                  </div>
+                </div>
+
+                <div id="products-grid" class="product-grid"></div>
+                <p id="products-empty" class="empty-state hidden">
+                  No hay productos que coincidan con los filtros actuales.
+                </p>
+              </div>
+
+              <aside class="catalog-side">
+                <article class="side-card">
+                  <p class="eyebrow">Exploracion</p>
+                  <h3>Consejos para comprar mejor</h3>
+                  <ul class="info-list">
+                    <li>Combina categoria y texto libre para una busqueda mas precisa.</li>
+                    <li>Abre la ficha del producto para revisar atributos completos.</li>
+                    <li>Usa el asistente si quieres alternativas o recomendaciones.</li>
+                  </ul>
+                </article>
+
+                <article class="side-card">
+                  <p class="eyebrow">Atajo</p>
+                  <h3>Continuar al detalle</h3>
+                  <p>
+                    Cuando elijas un modelo del grid, te llevaremos directamente a su
+                    vista de producto.
+                  </p>
+                </article>
+              </aside>
+            </section>
+          </section>
+        </section>
+
+        <section id="product-view" class="view">
+          <section class="section-shell">
+            <header class="section-header">
+              <div>
+                <p class="eyebrow">Vista de producto</p>
+                <h2>Ficha comercial del producto</h2>
+                <p class="section-copy">
+                  Revisa la presentacion detallada del modelo seleccionado y luego
+                  pasa al asistente para pedir comparaciones o sugerencias.
+                </p>
+              </div>
+              <div class="section-header__actions">
+                <button class="button button--ghost" data-view-target="catalog-view">
+                  Volver al catalogo
+                </button>
+                <button class="button button--primary" data-view-target="assistant-view">
+                  Consultar con IA
+                </button>
+              </div>
+            </header>
+
+            <div class="product-stage">
+              <article class="product-visual-card">
+                <div id="product-visual" class="product-visual">
+                  <div class="product-visual__badge">Sin seleccionar</div>
+                  <div class="product-visual__content">
+                    <span class="product-visual__kicker">Selecciona un producto</span>
+                    <h3 id="product-visual-name">Tu proxima referencia aparecera aqui</h3>
+                    <p id="product-visual-subtitle">
+                      El catalogo alimenta esta vista con una presentacion mas elegante.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article id="product-detail" class="detail-card detail-card--empty">
+                Selecciona un producto desde el catalogo para ver su ficha completa.
+              </article>
+
+              <aside class="product-side">
+                <article class="side-card">
+                  <p class="eyebrow">Sesion actual</p>
+                  <h3>Contexto persistente</h3>
+                  <dl class="mini-metrics">
+                    <div>
+                      <dt>Session ID</dt>
+                      <dd id="product-session-badge">...</dd>
+                    </div>
+                    <div>
+                      <dt>Estado API</dt>
+                      <dd id="product-health-badge">Comprobando...</dd>
+                    </div>
+                  </dl>
+                </article>
+
+                <article class="side-card">
+                  <p class="eyebrow">Siguiente accion</p>
+                  <h3>Pregunta al asesor</h3>
+                  <div class="prompt-list">
+                    <button class="prompt-chip" data-prompt="Busco algo parecido pero mas economico.">
+                      Opcion similar mas economica
+                    </button>
+                    <button class="prompt-chip" data-prompt="¿Este producto sirve para uso diario?">
+                      Uso diario
+                    </button>
+                    <button class="prompt-chip" data-prompt="Recomiendame una alternativa de otra marca.">
+                      Alternativa de otra marca
+                    </button>
+                  </div>
+                </article>
+              </aside>
+            </div>
+          </section>
+        </section>
+
+        <section id="assistant-view" class="view">
+          <section class="section-shell">
+            <header class="section-header">
+              <div>
+                <p class="eyebrow">Vista de asistente</p>
+                <h2>Asesor conversacional con memoria</h2>
+                <p class="section-copy">
+                  La IA combina historial reciente y productos disponibles para darte
+                  respuestas coherentes, no respuestas aisladas.
+                </p>
+              </div>
+              <div class="section-header__actions">
+                <button id="clear-history" class="button button--ghost">
+                  Borrar historial
+                </button>
+              </div>
+            </header>
+
+            <div class="assistant-layout">
+              <section class="assistant-panel">
+                <div id="chat-notice" class="notice hidden" role="status" aria-live="polite"></div>
+
+                <div class="assistant-panel__top">
+                  <label class="field">
+                    <span>Session ID</span>
+                    <input id="session-id" type="text" />
+                  </label>
+
+                  <div class="assistant-meta-card">
+                    <span>Estado del asistente</span>
+                    <strong>Memoria activa para la sesion actual</strong>
+                  </div>
+                </div>
+
+                <div class="prompt-shortcuts">
+                  <button class="prompt-chip" data-prompt="Busco zapatos para correr 5 km, talla 42.">
+                    Running talla 42
+                  </button>
+                  <button class="prompt-chip" data-prompt="Quiero unos zapatos casuales negros para uso diario.">
+                    Casual negro diario
+                  </button>
+                  <button class="prompt-chip" data-prompt="Necesito una opcion formal y elegante con buen precio.">
+                    Formal con buen precio
+                  </button>
+                </div>
+
+                <div id="chat-messages" class="chat-messages"></div>
+
+                <form id="chat-form" class="chat-form">
+                  <textarea
+                    id="chat-input"
+                    rows="4"
+                    placeholder="Escribe lo que buscas: uso, talla, marca, presupuesto, color o preferencia"
+                  ></textarea>
+                  <div class="chat-form__actions">
+                    <p class="chat-form__hint">
+                      Consejo: cuanto mas especifico seas, mejor podra recomendarte el
+                      asistente.
+                    </p>
+                    <button type="submit" class="button button--primary">
+                      Enviar mensaje
+                    </button>
+                  </div>
+                </form>
+              </section>
+
+              <aside class="assistant-side">
+                <article class="side-card">
+                  <p class="eyebrow">Flujo interno</p>
+                  <h3>Que hace el sistema</h3>
+                  <ol class="journey-list">
+                    <li>Recupera los productos actuales.</li>
+                    <li>Busca el historial reciente de la sesion.</li>
+                    <li>Arma el prompt contextual para Gemini.</li>
+                    <li>Guarda mensaje y respuesta para futuras interacciones.</li>
+                  </ol>
+                </article>
+
+                <article class="side-card">
+                  <p class="eyebrow">Navegacion</p>
+                  <h3>Vuelve al producto</h3>
+                  <p>
+                    Si quieres revisar de nuevo la ficha del modelo seleccionado,
+                    puedes regresar a la vista de producto en cualquier momento.
+                  </p>
+                  <button class="button button--secondary" data-view-target="product-view">
+                    Ver producto
+                  </button>
+                </article>
+              </aside>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    </div>
+
+    <template id="product-card-template">
+      <article class="product-card">
+        <div class="product-card__media">
+          <div class="product-card__orb"></div>
+          <span class="product-card__badge">Premium</span>
+        </div>
+
+        <div class="product-card__head">
+          <span class="tag"></span>
+          <span class="stock"></span>
+        </div>
+
+        <div class="product-card__body">
+          <h3></h3>
+          <p class="product-card__meta"></p>
+          <p class="product-card__description"></p>
+        </div>
+
+        <div class="product-card__footer">
+          <strong class="price"></strong>
+          <button class="button button--secondary">Ver detalle</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="message-template">
+      <div class="chat-message">
+        <span class="chat-message__role"></span>
+        <p class="chat-message__text"></p>
+      </div>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
